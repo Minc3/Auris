@@ -1,13 +1,8 @@
-// Manages auris model loading and transcription
+// Whisper backend stripped — declarations kept as stubs so the OpenAI path
+// (steam voice decode + audio buffer + FlushRaw) compiles unchanged.
 #pragma once
-#include "whisper.h"
 #include <string>
-#include <mutex>
 #include <vector>
-#include <queue>
-#include <thread>
-#include <atomic>
-#include <condition_variable>
 
 struct TranscriptResult {
     int key;

@@ -34,22 +34,9 @@ CreateWorkspace({name = module_name, abi_compatible = false, path = "projects/" 
 		IncludeScanning()
 		IncludeHelpersExtended()
 
-		-- whisper.cpp vendor files
-		includedirs({
-			"vendor/whisper.cpp/include",
-			"vendor/whisper.cpp/ggml/include",
-			"vendor/whisper.cpp/ggml/src",
-			"vendor/whisper.cpp/ggml/src/ggml-cpu",
-		})
-		files({
-			"vendor/whisper.cpp/src/whisper.cpp",
-			"vendor/whisper.cpp/ggml/src/*.c",
-			"vendor/whisper.cpp/ggml/src/*.cpp",
-			"vendor/whisper.cpp/ggml/src/ggml-cpu/*.c",
-			"vendor/whisper.cpp/ggml/src/ggml-cpu/*.cpp",
-			"vendor/whisper.cpp/ggml/src/ggml-cpu/arch/x86/*.c",
-			"vendor/whisper.cpp/ggml/src/ggml-cpu/arch/x86/*.cpp",
-		})
+		-- whisper.cpp stripped: not needed for OpenAI remote backend, and
+		-- ggml's static set_terminate initializer was firing GGML_ASSERT on
+		-- dlopen (see auris_context.cpp stub).
 		local versionFile = io.open("VERSION", "r")
 		local aurisVersion = versionFile and versionFile:read("*l") or "unknown"
 		if versionFile then versionFile:close() end
