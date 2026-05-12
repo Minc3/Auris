@@ -129,6 +129,11 @@ static void WorkerLoop() {
 }
 
 bool InitWhisper(const std::string& modelPath) {
+    // Map change rebuilds the Lua state but the DLL stays loaded; the model
+    // and worker thread from the previous map are still valid. Recreating
+    // would leak g_ctx and std::terminate on the still-joinable g_worker.
+    if (g_ctx) return true;
+
     whisper_context_params cp = whisper_context_default_params();
     g_ctx = whisper_init_from_file_with_params(modelPath.c_str(), cp);
     if (!g_ctx) return false;
