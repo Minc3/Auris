@@ -29,6 +29,7 @@ GMOD_MODULE_OPEN() {
     RegisterFunction(LUA, "IsDebug", Whisper_IsDebug);
     RegisterFunction(LUA, "SetConfig", Whisper_SetConfig);
     RegisterFunction(LUA, "GetConfig", Whisper_GetConfig);
+    RegisterFunction(LUA, "DropUser", Whisper_DropUser);
 
     LUA->PushString("VERSION");
     LUA->PushString(AURIS_VERSION);

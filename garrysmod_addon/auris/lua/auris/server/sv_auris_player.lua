@@ -27,8 +27,15 @@ function Auris.CheckRateLimit(ply)
     return true
 end
 
--- Cleans up the rate-limit entry so long-running servers do not accumulate
--- stale SteamID64 keys indefinitely.
-hook.Add("PlayerDisconnected", "Auris_CleanRateLimit", function(ply)
+-- Cleans up per-player state so long-running servers do not accumulate
+-- stale entries indefinitely. The C++ audio buffer only erases a key when
+-- Flush() is called from the end-voice netmsg path; if a player DCs while
+-- talking (or never sends the netmsg) their unflushed PCM stays in m_buffers
+-- for the lifetime of the process. DropUser releases both the audio buffer
+-- entry and the steamid map entry for that player.
+hook.Add("PlayerDisconnected", "Auris_CleanPlayerState", function(ply)
     _flushTimes[ply:SteamID64()] = nil
+    if auris and auris.DropUser then
+        auris.DropUser(ply:AccountID())
+    end
 end)

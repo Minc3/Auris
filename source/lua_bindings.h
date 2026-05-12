@@ -12,3 +12,4 @@ extern int Whisper_Debug(lua_State* L);
 extern int Whisper_IsDebug(lua_State* L);
 extern int Whisper_SetConfig(lua_State* L);
 extern int Whisper_GetConfig(lua_State* L);
+extern int Whisper_DropUser(lua_State* L);

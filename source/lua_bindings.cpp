@@ -98,6 +98,17 @@ LUA_FUNCTION(Whisper_Poll) {
     return 3;
 }
 
+// auris.DropUser(accountId) -> nil
+// Releases per-player state when a player disconnects so unflushed voice
+// audio (e.g. they DC'd mid-talk, or the clientside end-voice netmsg never
+// arrived) does not accumulate for the lifetime of the server.
+LUA_FUNCTION(Whisper_DropUser) {
+    int key = (int)LUA->CheckNumber(1);
+    GetAudioBuffer().Clear(key);
+    EraseSteamIdKey(key);
+    return 0;
+}
+
 // auris.Shutdown() -> nil
 LUA_FUNCTION(Whisper_Shutdown) {
     UninstallVoiceHook();

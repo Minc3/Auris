@@ -22,3 +22,8 @@ std::string GetSteamID64ForKey(int key) {
         (unsigned long long)it->second);
     return std::string(buf);
 }
+
+void EraseSteamIdKey(int key) {
+    std::lock_guard<std::mutex> lock(g_steamidMutex);
+    g_keyToSteamid.erase(key);
+}
